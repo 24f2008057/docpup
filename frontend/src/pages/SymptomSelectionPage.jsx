@@ -4,16 +4,15 @@ import { searchSymptoms } from "../api";
 
 const EMERGENCY_SEVERITY = 4;
 
-export default function SymptomSelectionPage({ onContinue }) {
+export default function SymptomSelectionPage({ onContinue, initialSelected = [] }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
-  const [selected, setSelected] = useState([]);
+  const [selected, setSelected] = useState(initialSelected);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
-    // Waiting briefly avoids one request per keystroke
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
