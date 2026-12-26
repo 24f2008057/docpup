@@ -10,6 +10,8 @@ from .triage import LEVELS
 DATA = Path(__file__).resolve().parent.parent / "data"
 DRAFTS_FILE = DATA / "drafts.csv"
 URGENCY_FILE = DATA / "illness_urgency.csv"
+SEVERITY_FILE = DATA / "symptom_severity.csv"
+SEVERITIES = ("mild", "moderate", "serious", "emergency")
 SOURCE = "wikipedia"
 WEIGHTS = {"very_common": 0.9, "common": 0.6, "occasional": 0.2, "rare": 0.05}
 NEW_SEVERITY = 3
@@ -27,7 +29,7 @@ def read_reviewed(path: Path) -> dict[str, dict[str, dict]]:
     illnesses, errors = {}, []
     for line, row in enumerate(rows, start=2):
         frequency = "_".join((row["frequency"] or "").lower().split())
-        if not frequency:
+        if frequency in ("", "not_a_symptom"):
             continue
         name = row["illness"].strip()
         symptom = row["symptom"].strip().casefold()
@@ -72,11 +74,33 @@ def read_urgency(path: Path) -> dict[str, int]:
     return floors
 
 
+def read_severity(path: Path) -> dict[str, int]:
+    if not path.exists():
+        return {}
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        rows = list(csv.DictReader(handle))
+
+    levels = {}
+    for line, row in enumerate(rows, start=2):
+        level = (row.get("severity") or "").strip().lower()
+        if not level:
+            continue
+        if level not in SEVERITIES:
+            raise SystemExit(f"Nothing was imported.\n{path.name} line {line}: unknown severity '{level}'")
+        levels[row["symptom"].strip().casefold()] = SEVERITIES.index(level) + 1
+    return levels
+
+
 def signature(links) -> set[tuple]:
     return {(link.symptom.name, link.frequency, link.weight) for link in links}
 
 
-def import_drafts(path: Path = DRAFTS_FILE, urgency_path: Path = URGENCY_FILE) -> None:
+def import_drafts(
+    path: Path = DRAFTS_FILE,
+    urgency_path: Path = URGENCY_FILE,
+    severity_path: Path = SEVERITY_FILE,
+) -> None:
+    levels = read_severity(severity_path)
     reviewed = read_reviewed(path)
     floors = read_urgency(urgency_path)
     with SessionLocal() as db:
@@ -115,18 +139,25 @@ def import_drafts(path: Path = DRAFTS_FILE, urgency_path: Path = URGENCY_FILE) -
                 link = old.get(symptom) or IllnessSymptom(symptom=symptom)
                 link.frequency = row["frequency"]
                 link.weight = WEIGHTS[row["frequency"]]
-                link.source = SOURCE
+                link.source = "doctor" if row.get("found_in") == "doctor" else SOURCE
                 link.source_id = row["page_title"]
                 link.source_revision = row["revision"]
                 link.licence = row["licence"]
                 updated.append(link)
             illness.symptom_links = updated
+            illness.licence = next(
+                (link.licence for link in updated if link.source == SOURCE), updated[0].licence
+            )
             if (illness.min_urgency, signature(updated)) != before:
                 illness.is_reviewed = False
 
         removed = [illness for name, illness in existing.items() if name not in reviewed]
         for illness in removed:
             db.delete(illness)
+
+        for symptom_name, level in levels.items():
+            if symptom_name in symptoms:
+                symptoms[symptom_name].severity = level
 
         db.commit()
 
@@ -141,9 +172,10 @@ def import_drafts(path: Path = DRAFTS_FILE, urgency_path: Path = URGENCY_FILE) -
     clashes = sorted(n for n in reviewed if n.casefold() in other_names)
     if clashes:
         print(f"Also present from another source: {', '.join(clashes)}")
-    if new_symptoms:
+    unrated = sorted(set(new_symptoms) - set(levels))
+    if unrated:
         print(f"New symptoms set to severity {NEW_SEVERITY}, for a doctor to check:")
-        for symptom_name in sorted(new_symptoms):
+        for symptom_name in unrated:
             print(f"  {symptom_name}")
 
 
