@@ -6,9 +6,18 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..deps import get_db
-from ..models import Assessment, AssessmentAnswer, IllnessSymptom, Symptom
-from ..schemas import AnswerIn, AssessmentCreate, AssessmentState, ProgressOut, QuestionOut
-from ..scoring import MAX_QUESTIONS, RED_FLAG_SEVERITY, next_symptom
+from ..models import Assessment, AssessmentAnswer, Illness, IllnessSymptom, Symptom
+from ..schemas import (
+    AnswerIn,
+    AssessmentCreate,
+    AssessmentState,
+    LikelyOut,
+    ProgressOut,
+    QuestionOut,
+    ResultOut,
+)
+from ..scoring import MAX_QUESTIONS, RED_FLAG_SEVERITY, next_symptom, posteriors
+from ..triage import likely_illnesses, urgency
 
 router = APIRouter(prefix="/api/assessments", tags=["assessments"])
 
@@ -21,10 +30,8 @@ class Snapshot:
     names: dict[int, str]
 
 
-def _snapshot(db: Session, assessment_id: int) -> Snapshot:
+def _load(db: Session, assessment_id: int):
     rows = db.execute(select(Symptom.id, Symptom.name, Symptom.severity)).all()
-    names = {r.id: r.name for r in rows}
-    severities = {r.id: r.severity for r in rows}
 
     links: dict[int, dict[int, float]] = {}
     for link in db.scalars(select(IllnessSymptom).where(IllnessSymptom.weight.is_not(None))):
@@ -33,6 +40,13 @@ def _snapshot(db: Session, assessment_id: int) -> Snapshot:
     answers_rows = db.scalars(
         select(AssessmentAnswer).where(AssessmentAnswer.assessment_id == assessment_id)
     ).all()
+    return rows, links, answers_rows
+
+
+def _snapshot(db: Session, assessment_id: int) -> Snapshot:
+    rows, links, answers_rows = _load(db, assessment_id)
+    names = {r.id: r.name for r in rows}
+    severities = {r.id: r.severity for r in rows}
     answers = {a.symptom_id: a.answer for a in answers_rows}
     asked = sum(1 for a in answers_rows if not a.from_patient)
 
@@ -107,3 +121,24 @@ def submit_answer(assessment_id: int, body: AnswerIn, db: Session = Depends(get_
         db.rollback()
         raise HTTPException(status_code=409, detail="Question already answered")
     return _state(db, assessment, _snapshot(db, assessment_id))
+
+
+@router.get("/{assessment_id}/result", response_model=ResultOut)
+def get_result(assessment_id: int, db: Session = Depends(get_db)):
+    assessment = db.get(Assessment, assessment_id)
+    if assessment is None:
+        raise HTTPException(status_code=404, detail="Assessment not found")
+    if assessment.status != "done":
+        raise HTTPException(status_code=409, detail="Assessment is not finished")
+
+    rows, links, answers_rows = _load(db, assessment_id)
+    severities = {r.id: r.severity for r in rows}
+    answers = {a.symptom_id: a.answer for a in answers_rows}
+
+    ids = likely_illnesses(links, posteriors(links, answers), answers)
+    illnesses = {i.id: i for i in db.scalars(select(Illness).where(Illness.id.in_(ids)))}
+    return ResultOut(
+        urgency=urgency(severities, answers, bool(ids)),
+        reviewed=bool(ids) and all(illnesses[i].is_reviewed for i in ids),
+        likely=[LikelyOut(name=illnesses[i].name) for i in ids],
+    )

@@ -1,0 +1,21 @@
+from .scoring import RED_FLAG_SEVERITY
+
+LEVELS = ("self_care", "few_days", "same_day", "emergency")
+MAX_LIKELY = 3
+MIN_SHARE = 0.1
+
+
+def urgency(severities, answers, has_likely):
+    level = max((severities[s] for s, a in answers.items() if a == "yes"), default=1)
+    unsure_red_flag = any(
+        a == "unsure" and severities[s] >= RED_FLAG_SEVERITY for s, a in answers.items()
+    )
+    if unsure_red_flag or not has_likely:
+        level = max(level, LEVELS.index("same_day") + 1)
+    return LEVELS[level - 1]
+
+
+def likely_illnesses(links, post, answers):
+    present = {s for s, a in answers.items() if a == "yes"}
+    ranked = sorted(post, key=lambda i: (-post[i], i))
+    return [i for i in ranked if post[i] >= MIN_SHARE and present & links[i].keys()][:MAX_LIKELY]

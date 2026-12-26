@@ -36,3 +36,13 @@ class AssessmentState(BaseModel):
     emergency: bool
     question: QuestionOut | None
     progress: ProgressOut
+
+
+class LikelyOut(BaseModel):
+    name: str
+
+
+class ResultOut(BaseModel):
+    urgency: Literal["self_care", "few_days", "same_day", "emergency"]
+    reviewed: bool
+    likely: list[LikelyOut]
