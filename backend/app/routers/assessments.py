@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..deps import get_db
-from ..models import Assessment, AssessmentAnswer, IllnessSymptom, Illness, Symptom
+from ..models import Assessment, AssessmentAnswer, IllnessSymptom, Symptom
 from ..schemas import AnswerIn, AssessmentCreate, AssessmentState, ProgressOut, QuestionOut
 from ..scoring import MAX_QUESTIONS, RED_FLAG_SEVERITY, next_symptom
 
@@ -26,9 +26,9 @@ def _snapshot(db: Session, assessment_id: int) -> Snapshot:
     names = {r.id: r.name for r in rows}
     severities = {r.id: r.severity for r in rows}
 
-    links = {i: {} for i in db.scalars(select(Illness.id))}
-    for link in db.scalars(select(IllnessSymptom)):
-        links[link.illness_id][link.symptom_id] = link.weight
+    links: dict[int, dict[int, float]] = {}
+    for link in db.scalars(select(IllnessSymptom).where(IllnessSymptom.weight.is_not(None))):
+        links.setdefault(link.illness_id, {})[link.symptom_id] = link.weight
 
     answers_rows = db.scalars(
         select(AssessmentAnswer).where(AssessmentAnswer.assessment_id == assessment_id)
@@ -90,7 +90,6 @@ def submit_answer(assessment_id: int, body: AnswerIn, db: Session = Depends(get_
     if assessment.status == "done":
         raise HTTPException(status_code=409, detail="Assessment already finished")
 
-    # Only the question currently being asked can be answered
     if _snapshot(db, assessment_id).next_id != body.symptom_id:
         raise HTTPException(status_code=409, detail="That is not the current question")
 
