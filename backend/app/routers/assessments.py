@@ -138,7 +138,9 @@ def get_result(assessment_id: int, db: Session = Depends(get_db)):
     ids = likely_illnesses(links, posteriors(links, answers), answers)
     illnesses = {i.id: i for i in db.scalars(select(Illness).where(Illness.id.in_(ids)))}
     return ResultOut(
-        urgency=urgency(severities, answers, bool(ids)),
+        urgency=urgency(
+            severities, answers, bool(ids), [illnesses[i].min_urgency for i in ids]
+        ),
         reviewed=bool(ids) and all(illnesses[i].is_reviewed for i in ids),
         likely=[LikelyOut(name=illnesses[i].name) for i in ids],
     )

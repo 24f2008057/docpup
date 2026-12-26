@@ -32,12 +32,16 @@ class Symptom(Base):
 
 class Illness(Base):
     __tablename__ = "illnesses"
-    __table_args__ = (UniqueConstraint("source", "source_id", name="uq_illness_source"),)
+    __table_args__ = (
+        UniqueConstraint("source", "source_id", name="uq_illness_source"),
+        CheckConstraint("min_urgency BETWEEN 1 AND 4", name="ck_min_urgency"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(160))
     description: Mapped[str] = mapped_column(Text, default="")
     is_reviewed: Mapped[bool] = mapped_column(default=False)
+    min_urgency: Mapped[int | None] = mapped_column(SmallInteger)
     source: Mapped[str] = mapped_column(String(20))
     source_id: Mapped[str] = mapped_column(String(200))
     licence: Mapped[str] = mapped_column(String(40))

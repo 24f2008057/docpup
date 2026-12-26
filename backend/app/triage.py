@@ -5,13 +5,14 @@ MAX_LIKELY = 3
 MIN_SHARE = 0.1
 
 
-def urgency(severities, answers, has_likely):
+def urgency(severities, answers, has_likely, floors=()):
     level = max((severities[s] for s, a in answers.items() if a == "yes"), default=1)
     unsure_red_flag = any(
         a == "unsure" and severities[s] >= RED_FLAG_SEVERITY for s, a in answers.items()
     )
     if unsure_red_flag or not has_likely:
         level = max(level, LEVELS.index("same_day") + 1)
+    level = max([level, *(f for f in floors if f)])
     return LEVELS[level - 1]
 
 
