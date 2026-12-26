@@ -1,6 +1,15 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import CheckConstraint, DateTime, Float, ForeignKey, SmallInteger, String, Text
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    SmallInteger,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -15,17 +24,23 @@ class Symptom(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120), unique=True)
     severity: Mapped[int] = mapped_column(SmallInteger, default=1)
+    wikidata_id: Mapped[str | None] = mapped_column(String(20), unique=True)
+    hpo_id: Mapped[str | None] = mapped_column(String(20), unique=True)
 
     illness_links: Mapped[list["IllnessSymptom"]] = relationship(back_populates="symptom")
 
 
 class Illness(Base):
     __tablename__ = "illnesses"
+    __table_args__ = (UniqueConstraint("source", "source_id", name="uq_illness_source"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(160), unique=True)
+    name: Mapped[str] = mapped_column(String(160))
     description: Mapped[str] = mapped_column(Text, default="")
     is_reviewed: Mapped[bool] = mapped_column(default=False)
+    source: Mapped[str] = mapped_column(String(20))
+    source_id: Mapped[str] = mapped_column(String(200))
+    licence: Mapped[str] = mapped_column(String(40))
 
     symptom_links: Mapped[list["IllnessSymptom"]] = relationship(
         back_populates="illness", cascade="all, delete-orphan"
@@ -34,11 +49,22 @@ class Illness(Base):
 
 class IllnessSymptom(Base):
     __tablename__ = "illness_symptoms"
-    __table_args__ = (CheckConstraint("weight BETWEEN 0 AND 1", name="ck_weight_range"),)
+    __table_args__ = (
+        CheckConstraint("weight BETWEEN 0 AND 1", name="ck_weight_range"),
+        CheckConstraint(
+            "frequency IN ('very_common', 'common', 'occasional', 'rare')",
+            name="ck_frequency_value",
+        ),
+    )
 
     illness_id: Mapped[int] = mapped_column(ForeignKey("illnesses.id"), primary_key=True)
     symptom_id: Mapped[int] = mapped_column(ForeignKey("symptoms.id"), primary_key=True)
-    weight: Mapped[float] = mapped_column(Float)
+    weight: Mapped[float | None] = mapped_column(Float)
+    frequency: Mapped[str | None] = mapped_column(String(12))
+    source: Mapped[str] = mapped_column(String(20))
+    source_id: Mapped[str | None] = mapped_column(String(200))
+    source_revision: Mapped[str | None] = mapped_column(String(40))
+    licence: Mapped[str] = mapped_column(String(40))
 
     illness: Mapped[Illness] = relationship(back_populates="symptom_links")
     symptom: Mapped[Symptom] = relationship(back_populates="illness_links")
@@ -67,7 +93,6 @@ class AssessmentAnswer(Base):
     assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), primary_key=True)
     symptom_id: Mapped[int] = mapped_column(ForeignKey("symptoms.id"), primary_key=True)
     answer: Mapped[str] = mapped_column(String(6))
-    # True for symptoms the patient picked up front, False for ones the app asked about
     from_patient: Mapped[bool] = mapped_column(default=False)
 
     assessment: Mapped[Assessment] = relationship(back_populates="answers")
