@@ -1,4 +1,6 @@
-from pydantic import BaseModel, ConfigDict
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class SymptomOut(BaseModel):
@@ -7,3 +9,30 @@ class SymptomOut(BaseModel):
     id: int
     name: str
     severity: int
+
+
+class AssessmentCreate(BaseModel):
+    symptom_ids: list[int] = Field(min_length=1, max_length=50)
+
+
+class AnswerIn(BaseModel):
+    symptom_id: int
+    answer: Literal["yes", "no", "unsure"]
+
+
+class QuestionOut(BaseModel):
+    symptom_id: int
+    text: str
+
+
+class ProgressOut(BaseModel):
+    answered: int
+    max: int
+
+
+class AssessmentState(BaseModel):
+    assessment_id: int
+    status: Literal["asking", "done"]
+    emergency: bool
+    question: QuestionOut | None
+    progress: ProgressOut
