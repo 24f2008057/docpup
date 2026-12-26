@@ -40,6 +40,7 @@ def load_model(weight):
     for row in read_csv(DATA / "drafts.csv"):
         symptom_id = ids.setdefault(row["symptom"], len(ids) + 1)
         links[row["illness"]][symptom_id] = weight
+    links = {name: found for name, found in links.items() if found}
     return links, ids, urgent
 
 
@@ -103,7 +104,7 @@ def main():
         initial = symptoms_for(patient["INITIAL_EVIDENCE"], mapping)
         post, asked = assess(links, answerable, present, initial, cache)
         ranked = sorted(post, key=lambda name: (-post[name], rng.random()))
-        rank = ranked.index(truth) + 1
+        rank = ranked.index(truth) + 1 if truth in ranked else len(ranked) + 1
         row = stats[truth]
         row["patients"] += 1
         row["top1"] += rank == 1

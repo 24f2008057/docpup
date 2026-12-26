@@ -1,0 +1,50 @@
+﻿illness,urgent,patients,top1,top3,most_common_wrong_first
+Acute dystonic reactions,yes,3281,0.0%,0.0%,Localized edema
+Localized edema,no,3694,0.0%,0.0%,Inguinal hernia
+Stable angina,yes,2340,0.0%,0.0%,Sarcoidosis
+Boerhaave,yes,2075,0.0%,1.0%,Unstable angina
+Sarcoidosis,no,3028,0.0%,4.0%,Localized edema
+Spontaneous rib fracture,no,782,5.0%,5.0%,Pericarditis
+PSVT,yes,2376,0.0%,10.1%,Atrial fibrillation
+Acute pulmonary edema,yes,2500,0.0%,12.0%,Atrial fibrillation
+Pneumonia,no,3484,2.0%,13.7%,Tuberculosis
+Guillain-Barré syndrome,yes,2557,7.5%,19.3%,Myasthenia gravis
+Larygospasm,yes,668,0.0%,19.6%,Epiglottitis
+Tuberculosis,no,2007,0.0%,19.9%,Pulmonary embolism
+Allergic sinusitis,no,2136,3.4%,20.6%,URTI
+Pericarditis,no,3032,20.0%,21.4%,Atrial fibrillation
+Myocarditis,yes,1547,9.8%,24.0%,Atrial fibrillation
+Spontaneous pneumothorax,yes,1405,0.0%,24.3%,Unstable angina
+SLE,no,1579,8.3%,29.4%,Sarcoidosis
+Anemia,no,6903,9.4%,29.8%,Possible NSTEMI / STEMI
+Anaphylaxis,yes,3754,11.6%,30.6%,Scombroid food poisoning
+Ebola,yes,90,20.0%,31.1%,Spontaneous pneumothorax
+Pulmonary embolism,yes,3725,26.5%,34.5%,Atrial fibrillation
+Bronchitis,no,3543,25.4%,36.4%,Pericarditis
+Chagas,no,1124,15.7%,38.3%,SLE
+Pancreatic neoplasm,no,2582,30.4%,39.2%,Sarcoidosis
+Panic attack,no,3237,23.8%,39.7%,Possible NSTEMI / STEMI
+Scombroid food poisoning,yes,2250,24.2%,41.4%,Atrial fibrillation
+Acute otitis media,no,3474,27.2%,44.3%,Inguinal hernia
+Acute COPD exacerbation / infection,no,2076,3.5%,44.6%,Bronchitis
+Viral pharyngitis,no,8246,7.3%,45.1%,URTI
+Pulmonary neoplasm,no,1891,18.8%,45.4%,Sarcoidosis
+Whooping cough,no,545,0.0%,45.5%,Stable angina
+GERD,no,3426,25.4%,45.7%,Pericarditis
+Acute rhinosinusitis,no,1866,21.1%,46.4%,Chronic rhinosinusitis
+Chronic rhinosinusitis,no,2717,23.8%,47.0%,URTI
+Epiglottitis,yes,2248,31.2%,50.1%,Acute laryngitis
+Acute laryngitis,no,3407,46.3%,50.4%,GERD
+HIV (initial infection),no,3852,7.2%,51.1%,SLE
+Bronchiectasis,no,2319,23.0%,56.8%,Bronchitis
+URTI,no,8656,29.8%,57.6%,Influenza
+Unstable angina,yes,2748,48.3%,60.0%,Possible NSTEMI / STEMI
+Bronchiolitis,no,28,64.3%,64.3%,Croup
+Cluster headache,no,2841,36.7%,66.2%,Inguinal hernia
+Croup,yes,267,46.4%,68.5%,Boerhaave
+Myasthenia gravis,no,2159,64.2%,69.4%,Chagas
+Inguinal hernia,no,2632,36.7%,70.6%,Localized edema
+Possible NSTEMI / STEMI,yes,2943,56.7%,74.0%,Unstable angina
+Influenza,no,3590,53.6%,84.4%,URTI
+Atrial fibrillation,no,2609,61.8%,92.7%,Possible NSTEMI / STEMI
+Bronchospasm / acute asthma exacerbation,no,2209,70.8%,100.0%,Acute COPD exacerbation / infection
