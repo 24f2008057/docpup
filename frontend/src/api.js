@@ -20,3 +20,9 @@ export const startAssessment = (symptomIds) =>
 
 export const answerQuestion = (assessmentId, symptomId, answer) =>
   post(`/api/assessments/${assessmentId}/answers`, { symptom_id: symptomId, answer });
+
+export async function getResult(assessmentId, signal) {
+  const res = await fetch(`/api/assessments/${assessmentId}/result`, { signal });
+  if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
+  return res.json();
+}

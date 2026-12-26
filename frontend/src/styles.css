@@ -257,3 +257,50 @@ h1 {
   opacity: 0.5;
   cursor: wait;
 }
+
+h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.urgency {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border-left: 8px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent-soft);
+}
+
+.urgency h1 {
+  font-size: 1.6rem;
+}
+
+.urgency p {
+  margin: 0;
+}
+
+.urgency.self_care {
+  border-color: #1d6b45;
+  background: #e3f3ea;
+}
+
+.urgency.same_day {
+  border-color: #9a5b00;
+  background: #fff1d6;
+}
+
+.urgency.emergency {
+  border-color: var(--alert);
+  background: var(--alert-soft);
+  color: var(--alert);
+}
+
+.likely {
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.likely li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}

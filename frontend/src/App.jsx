@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import QuestionsPage from "./pages/QuestionsPage";
+import ResultPage from "./pages/ResultPage";
 import SymptomSelectionPage from "./pages/SymptomSelectionPage";
 
 export default function App() {
@@ -21,13 +22,18 @@ export default function App() {
     );
   }
 
-  // Temporary until the result page exists
   if (step === "result") {
     return (
-      <main className="page">
-        <h1>Result page comes next</h1>
-        <p>Assessment {assessmentId} is complete.</p>
-      </main>
+      <ResultPage
+        assessmentId={assessmentId}
+        symptoms={symptoms}
+        onBack={() => setStep("symptoms")}
+        onRestart={() => {
+          setSymptoms([]);
+          setAssessmentId(null);
+          setStep("symptoms");
+        }}
+      />
     );
   }
 
