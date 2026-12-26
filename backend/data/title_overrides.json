@@ -1,0 +1,22 @@
+{
+  "Spontaneous pneumothorax": "Pneumothorax",
+  "Spontaneous rib fracture": "Rib fracture",
+  "HIV (initial infection)": "HIV/AIDS",
+  "Viral pharyngitis": "Pharyngitis",
+  "Acute laryngitis": "Laryngitis",
+  "Allergic sinusitis": "Allergic rhinitis",
+  "Larygospasm": "Laryngospasm",
+  "Acute dystonic reactions": "Dystonia",
+  "Localized edema": "Edema",
+  "Stable angina": "Angina",
+  "Acute otitis media": "Otitis media",
+  "Bronchospasm / acute asthma exacerbation": "Asthma",
+  "Acute COPD exacerbation / infection": "Acute exacerbation of chronic obstructive pulmonary disease",
+  "URTI": "Upper respiratory tract infection",
+  "Acute rhinosinusitis": "Sinusitis",
+  "Chronic rhinosinusitis": "Sinusitis",
+  "Pulmonary neoplasm": "Lung cancer",
+  "Possible NSTEMI / STEMI": "Myocardial infarction",
+  "Pancreatic neoplasm": "Pancreatic cancer",
+  "Acute pulmonary edema": "Pulmonary edema"
+}

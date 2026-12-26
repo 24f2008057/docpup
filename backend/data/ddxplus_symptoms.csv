@@ -1,0 +1,285 @@
+code,value,question,answer,symptom
+E_91,,Do you have a fever (either felt or measured with a thermometer)?,,fever
+E_91,,Do you have a fever (either felt or measured with a thermometer)?,,low-grade fever
+E_53,,"Do you have pain somewhere, related to your reason for consulting?",,pain
+E_159,,Did you lose consciousness?,,syncope
+E_159,,Did you lose consciousness?,,unconsciousness
+E_159,,Did you lose consciousness?,,decreased level or total loss of consciousness
+E_154,,Is your skin much paler than usual?,,pallor
+E_154,,Is your skin much paler than usual?,,pale skin
+E_155,,"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?",,palpitation
+E_155,,"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?",,tachycardia
+E_155,,"Do you feel your heart is beating fast (racing), irregularly (missing a beat) or do you feel palpitations?",,heart arrhythmia
+E_210,,Have you recently thrown up blood or something resembling coffee beans?,,hematemesis
+E_140,,Have you recently had stools that were black (like coal)?,,blood in stool
+E_140,,Have you recently had stools that were black (like coal)?,,gastrointestinal bleeding
+E_51,,Have you had diarrhea or an increase in stool frequency?,,diarrhea
+E_75,,Do you feel like you are (or were) choking or suffocating?,,asphyxia
+E_89,,Do you constantly feel fatigued or do you have non-restful sleep?,,fatigue
+E_89,,Do you constantly feel fatigued or do you have non-restful sleep?,,feeling tired
+E_114,,Are you more irritable or has your mood been very unstable recently?,,irritability
+E_82,,Do you feel lightheaded and dizzy or do you feel like you are about to faint?,,dizziness
+E_82,,Do you feel lightheaded and dizzy or do you feel like you are about to faint?,,lightheadedness
+E_82,,Do you feel lightheaded and dizzy or do you feel like you are about to faint?,,feeling faint
+E_82,,Do you feel lightheaded and dizzy or do you feel like you are about to faint?,,dizziness or lightheadedness
+E_148,,Are you feeling nauseous or do you feel like vomiting?,,nausea
+E_148,,Are you feeling nauseous or do you feel like vomiting?,,nausea/vomiting
+E_94,,Have you had chills or shivers?,,chills
+E_94,,Have you had chills or shivers?,,shaking
+E_220,,Do you have pain that is increased when you breathe in deeply?,,chest pain that is worse with breathing
+E_161,,Have you recently had a loss of appetite or do you get full more quickly then usually?,,anorexia
+E_179,,Have you noticed light red blood or blood clots in your stool?,,blood in stool
+E_179,,Have you noticed light red blood or blood clots in your stool?,,gastrointestinal bleeding
+E_162,,Have you had an involuntary weight loss over the last 3 months?,,weight loss
+E_162,,Have you had an involuntary weight loss over the last 3 months?,,unexplained weight loss
+E_173,,"Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be associated with a bitter taste in your mouth?",,heartburn
+E_173,,"Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be associated with a bitter taste in your mouth?",,gastroesophageal reflux
+E_173,,"Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be associated with a bitter taste in your mouth?",,taste of acid
+E_173,,"Do you have a burning sensation that starts in your stomach then goes up into your throat, and can be associated with a bitter taste in your mouth?",,regurgitation
+E_93,,"Do you have numbness, loss of sensation or tingling in the feet?",,paresthesia
+E_93,,"Do you have numbness, loss of sensation or tingling in the feet?",,hypoesthesia
+E_66,,Are you experiencing shortness of breath or difficulty breathing in a significant way?,,dyspnea
+E_66,,Are you experiencing shortness of breath or difficulty breathing in a significant way?,,breathing problems
+E_66,,Are you experiencing shortness of breath or difficulty breathing in a significant way?,,labored breathing
+E_66,,Are you experiencing shortness of breath or difficulty breathing in a significant way?,,respiratory distress
+E_30,,Do you feel your abdomen is bloated or distended (swollen due to pressure from inside)?,,ascites
+E_127,,Do you feel that your eyes produce excessive tears?,,watery eyes
+E_127,,Do you feel that your eyes produce excessive tears?,,eye watering
+E_127,,Do you feel that your eyes produce excessive tears?,,tear secretion
+E_181,,Do you have nasal congestion or a clear runny nose?,,nasal congestion
+E_181,,Do you have nasal congestion or a clear runny nose?,,runny nose
+E_181,,Do you have nasal congestion or a clear runny nose?,,nasal discharge
+E_181,,Do you have nasal congestion or a clear runny nose?,,nasal blockage
+E_181,,Do you have nasal congestion or a clear runny nose?,,coryza
+E_88,,Do you feel so tired that you are unable to do your usual activities or are you stuck in your bed all day long?,,fatigue
+E_88,,Do you feel so tired that you are unable to do your usual activities or are you stuck in your bed all day long?,,malaise
+E_88,,Do you feel so tired that you are unable to do your usual activities or are you stuck in your bed all day long?,,asthenia
+E_43,,Have you lost consciousness associated with violent and sustained muscle contractions or had an absence episode?,,seizure
+E_43,,Have you lost consciousness associated with violent and sustained muscle contractions or had an absence episode?,,convulsion
+E_156,,"Have you had weakness or paralysis on one side of the face, which may still be present or completely resolved?",,paralysis
+E_156,,"Have you had weakness or paralysis on one side of the face, which may still be present or completely resolved?",,paresis
+E_144,,Do you have diffuse (widespread) muscle pain?,,myalgia
+E_201,,Do you have a cough?,,cough
+E_217,,Are your symptoms worse when lying down and alleviated while sitting up?,,worse with lying down
+E_217,,Are your symptoms worse when lying down and alleviated while sitting up?,,better sitting up
+E_64,,Do you feel out of breath with minimal physical effort?,,decreased ability to exercise
+E_64,,Do you feel out of breath with minimal physical effort?,,exercise intolerance
+E_64,,Do you feel out of breath with minimal physical effort?,,progressive dyspnea
+E_50,,Have you had significantly increased sweating?,,sweating
+E_50,,Have you had significantly increased sweating?,,diaphoresis
+E_50,,Have you had significantly increased sweating?,,perspiration
+E_50,,Have you had significantly increased sweating?,,cold sweat
+E_50,,Have you had significantly increased sweating?,,night sweats
+E_97,,Do you have a sore throat?,,sore throat
+E_97,,Do you have a sore throat?,,pharyngitis
+E_9,,Do you have swollen or painful lymph nodes?,,large lymph nodes
+E_9,,Do you have swollen or painful lymph nodes?,,lymphadenopathy
+E_76,,Do you feel slightly dizzy or lightheaded?,,dizziness
+E_76,,Do you feel slightly dizzy or lightheaded?,,lightheadedness
+E_76,,Do you feel slightly dizzy or lightheaded?,,dizziness or lightheadedness
+E_65,,"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?",,dysphagia
+E_65,,"Do you have difficulty swallowing, or have a feeling of discomfort/blockage when swallowing?",,trouble swallowing
+E_74,,Have you noticed a diffuse (widespread) redness in one or both eyes?,,conjunctivitis
+E_63,,Do you have difficulty articulating words/speaking?,,dysarthria
+E_63,,Do you have difficulty articulating words/speaking?,,trouble talking
+E_190,,Have you noticed that you produce more saliva than usual?,,drooling
+E_190,,Have you noticed that you produce more saliva than usual?,,hypersalivation
+E_39,,Have you felt confused or disorientated lately?,,mental confusion
+E_39,,Have you felt confused or disorientated lately?,,delirium
+E_39,,Have you felt confused or disorientated lately?,,altered level of consciousness
+E_212,,"Have you noticed that the tone of your voice has become deeper, softer or hoarse?",,hoarseness
+E_212,,"Have you noticed that the tone of your voice has become deeper, softer or hoarse?",,hoarse voice
+E_212,,"Have you noticed that the tone of your voice has become deeper, softer or hoarse?",,changes to the voice
+E_212,,"Have you noticed that the tone of your voice has become deeper, softer or hoarse?",,aphonia
+E_206,,Do you have painful mouth ulcers or sores?,,mouth ulcer
+E_52,,Do you have the perception of seeing two images of a single object seen overlapping or adjacent to each other (double vision)?,,diplopia
+E_203,,Do you have intense coughing fits?,,chronic cough
+E_172,,Do you have a hard time opening/raising one or both eyelids?,,ptosis
+E_172,,Do you have a hard time opening/raising one or both eyelids?,,drooping eyelids
+E_84,,Do you feel weakness in both arms and/or both legs?,,muscle weakness
+E_84,,Do you feel weakness in both arms and/or both legs?,,weakness
+E_84,,Do you feel weakness in both arms and/or both legs?,,varying degrees muscle weakness
+E_90,,Do your symptoms of muscle weakness increase with fatigue and/or stress?,,muscle fatigue
+E_211,,Have you vomited several times or have you made several efforts to vomit?,,vomiting
+E_211,,Have you vomited several times or have you made several efforts to vomit?,,nausea/vomiting
+E_166,,Did you vomit after coughing?,,vomiting
+E_112,,Do you wheeze while inhaling or is your breathing noisy after coughing spells?,,stridor
+E_178,,Have you noticed any unusual bleeding or bruising related to your consultation today?,,bleeding
+E_178,,Have you noticed any unusual bleeding or bruising related to your consultation today?,,bruise
+E_178,,Have you noticed any unusual bleeding or bruising related to your consultation today?,,petechia
+E_151,,Do you have swelling in one or more areas of your body?,,swelling
+E_151,,Do you have swelling in one or more areas of your body?,,edema
+E_45,,Have you been coughing up blood?,,coughing up blood
+E_45,,Have you been coughing up blood?,,hemoptysis
+E_45,,Have you been coughing up blood?,,cough with bloody mucus
+E_194,,Have you noticed a high pitched sound when breathing in?,,stridor
+E_83,,Have you noticed weakness in your facial muscles and/or eyes?,,paralysis
+E_157,,"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?",,paresthesia
+E_157,,"Have you recently had numbness, loss of sensation or tingling, in both arms and legs and around your mouth?",,hypoesthesia
+E_176,,"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?",,muscle weakness
+E_176,,"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?",,paralysis
+E_176,,"Did you previously, or do you currently, have any weakness/paralysis in one or more of your limbs or in your face?",,paresis
+E_214,,Have you noticed a wheezing sound when you exhale?,,wheeze
+E_214,,Have you noticed a wheezing sound when you exhale?,,wheezing
+E_214,,Have you noticed a wheezing sound when you exhale?,,recurring episodes of wheezing
+E_32,,Do you have a decrease in appetite?,,anorexia
+E_219,,Are your symptoms more prominent at night?,,night sweats
+E_170,,Do you have severe itching in one or both eyes?,,itch
+E_77,,Do you have a cough that produces colored or more abundant sputum than usual?,,productive cough
+E_77,,Do you have a cough that produces colored or more abundant sputum than usual?,,sputum
+E_77,,Do you have a cough that produces colored or more abundant sputum than usual?,,coughing up mucus
+E_13,,Do you find that your symptoms have worsened over the last 2 weeks and that progressively less effort is required to cause the symptoms?,,a new onset chest pain or discomfort on exertion
+E_14,,Do you have chest pain even at rest?,,chest pain or chest discomfort at rest or minimal exertion
+E_169,,Is your nose or the back of your throat itchy?,,itchy nose
+E_177,,"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?",,paresthesia
+E_177,,"Do you currently, or did you ever, have numbness, loss of sensitivity or tingling anywhere on your body?",,hypoesthesia
+E_175,,"Have you noticed any new fatigue, generalized and vague discomfort, diffuse (widespread) muscle aches or a change in your general well-being related to your consultation today?",,malaise
+E_175,,"Have you noticed any new fatigue, generalized and vague discomfort, diffuse (widespread) muscle aches or a change in your general well-being related to your consultation today?",,fatigue
+E_175,,"Have you noticed any new fatigue, generalized and vague discomfort, diffuse (widespread) muscle aches or a change in your general well-being related to your consultation today?",,myalgia
+E_174,,Have you been unintentionally losing weight or have you lost your appetite?,,weight loss
+E_174,,Have you been unintentionally losing weight or have you lost your appetite?,,anorexia
+E_92,,Did your cheeks suddenly turn red?,,flushing
+E_188,,Do you have pale stools and dark urine?,,dark urine
+E_188,,Do you have pale stools and dark urine?,,light-colored stools
+E_164,,Do you feel your heart is beating very irregularly or in a disorganized pattern?,,heart arrhythmia
+E_164,,Do you feel your heart is beating very irregularly or in a disorganized pattern?,,palpitation
+E_193,,"Do you have annoying muscle spasms in your face, neck or any other part of your body?",,muscle cramp
+E_193,,"Do you have annoying muscle spasms in your face, neck or any other part of your body?",,movement disorders
+E_192,,Do you feel that muscle spasms or soreness in your neck are keeping you from turning your head to one side?,,muscle cramp
+E_67,,Do you have bouts of choking or shortness of breath that wake you up at night?,,orthopnea
+E_67,,Do you have bouts of choking or shortness of breath that wake you up at night?,,asphyxia
+E_171,,Do you feel like you are detached from your own body or your surroundings?,,derealization
+E_111,,Do you feel like you are dying or were you afraid that you were about do die?,,sudden period of intense fear
+E_111,,Do you feel like you are dying or were you afraid that you were about do die?,,anxiety
+E_182,,Do you have greenish or yellowish nasal discharge?,,nasal discharge
+E_103,,Have you lost your sense of smell?,,anosmia
+E_103,,Have you lost your sense of smell?,,reduction or loss of smell
+E_23,,Do you ever temporarily stop breathing while you’re asleep?,,apnea
+E_23,,Do you ever temporarily stop breathing while you’re asleep?,,sleep apnea
+E_55,V_29,Do you feel pain somewhere?,lower chest,chest pain
+E_55,V_29,Do you feel pain somewhere?,lower chest,chest discomfort
+E_55,V_55,Do you feel pain somewhere?,side of the chest(R),chest pain
+E_55,V_55,Do you feel pain somewhere?,side of the chest(R),chest discomfort
+E_55,V_56,Do you feel pain somewhere?,side of the chest(L),chest pain
+E_55,V_56,Do you feel pain somewhere?,side of the chest(L),chest discomfort
+E_55,V_101,Do you feel pain somewhere?,upper chest,chest pain
+E_55,V_101,Do you feel pain somewhere?,upper chest,chest discomfort
+E_55,V_170,Do you feel pain somewhere?,posterior chest wall(R),chest pain
+E_55,V_170,Do you feel pain somewhere?,posterior chest wall(R),chest discomfort
+E_55,V_171,Do you feel pain somewhere?,posterior chest wall(L),chest pain
+E_55,V_171,Do you feel pain somewhere?,posterior chest wall(L),chest discomfort
+E_55,V_20,Do you feel pain somewhere?,tonsil(R),sore throat
+E_55,V_21,Do you feel pain somewhere?,tonsil(L),sore throat
+E_55,V_33,Do you feel pain somewhere?,thyroid cartilage,sore throat
+E_55,V_115,Do you feel pain somewhere?,uvula,sore throat
+E_55,V_137,Do you feel pain somewhere?,palace,sore throat
+E_55,V_148,Do you feel pain somewhere?,pharynx,sore throat
+E_55,V_174,Do you feel pain somewhere?,trachea,sore throat
+E_55,V_84,Do you feel pain somewhere?,flank(R),abdominal pain
+E_55,V_84,Do you feel pain somewhere?,flank(R),stomach pain
+E_55,V_85,Do you feel pain somewhere?,flank(L),abdominal pain
+E_55,V_85,Do you feel pain somewhere?,flank(L),stomach pain
+E_55,V_87,Do you feel pain somewhere?,iliac fossa(R),abdominal pain
+E_55,V_87,Do you feel pain somewhere?,iliac fossa(R),stomach pain
+E_55,V_88,Do you feel pain somewhere?,iliac fossa(L),abdominal pain
+E_55,V_88,Do you feel pain somewhere?,iliac fossa(L),stomach pain
+E_55,V_103,Do you feel pain somewhere?,hypochondrium(R),abdominal pain
+E_55,V_103,Do you feel pain somewhere?,hypochondrium(R),stomach pain
+E_55,V_104,Do you feel pain somewhere?,hypochondrium(L),abdominal pain
+E_55,V_104,Do you feel pain somewhere?,hypochondrium(L),stomach pain
+E_55,V_153,Do you feel pain somewhere?,pubis,abdominal pain
+E_55,V_153,Do you feel pain somewhere?,pubis,stomach pain
+E_55,V_187,Do you feel pain somewhere?,belly,abdominal pain
+E_55,V_187,Do you feel pain somewhere?,belly,stomach pain
+E_55,V_197,Do you feel pain somewhere?,epigastric,abdominal pain
+E_55,V_197,Do you feel pain somewhere?,epigastric,stomach pain
+E_55,V_25,Do you feel pain somewhere?,back of head,headache
+E_55,V_62,Do you feel pain somewhere?,top of the head,headache
+E_55,V_89,Do you feel pain somewhere?,forehead,headache
+E_55,V_124,Do you feel pain somewhere?,occiput,headache
+E_55,V_166,Do you feel pain somewhere?,temple(R),headache
+E_55,V_167,Do you feel pain somewhere?,temple(L),headache
+E_55,V_108,Do you feel pain somewhere?,cheek(R),facial pain
+E_55,V_109,Do you feel pain somewhere?,cheek(L),facial pain
+E_55,V_110,Do you feel pain somewhere?,internal cheek(R),facial pain
+E_55,V_111,Do you feel pain somewhere?,internal cheek(L),facial pain
+E_55,V_122,Do you feel pain somewhere?,nose,facial pain
+E_55,V_129,Do you feel pain somewhere?,ear(R),otalgia
+E_55,V_130,Do you feel pain somewhere?,ear(L),otalgia
+E_55,V_38,Do you feel pain somewhere?,cervical spine,back pain
+E_55,V_39,Do you feel pain somewhere?,thoracic spine,back pain
+E_55,V_40,Do you feel pain somewhere?,lumbar spine,back pain
+E_55,V_170,Do you feel pain somewhere?,posterior chest wall(R),back pain
+E_55,V_171,Do you feel pain somewhere?,posterior chest wall(L),back pain
+E_55,V_127,Do you feel pain somewhere?,scapula(R),shoulder pain
+E_55,V_128,Do you feel pain somewhere?,scapula(L),shoulder pain
+E_55,V_194,Do you feel pain somewhere?,shoulder(R),shoulder pain
+E_55,V_195,Do you feel pain somewhere?,shoulder(L),shoulder pain
+E_55,V_125,Do you feel pain somewhere?,eye(R),pain
+E_55,V_126,Do you feel pain somewhere?,eye(L),pain
+E_129,,"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",,rash
+E_129,,"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",,red rash
+E_129,,"Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",,erythema
+E_136,>0,How severe is the itching?,,itch
+E_136,>0,How severe is the itching?,,itchy rash
+E_132,>0,Is the rash swollen?,,swelling
+E_152,V_23,Where is the swelling located?,posterior aspect of the ankle(R),peripheral edema
+E_152,V_23,Where is the swelling located?,posterior aspect of the ankle(R),edema
+E_152,V_24,Where is the swelling located?,posterior aspect of the ankle(L),peripheral edema
+E_152,V_24,Where is the swelling located?,posterior aspect of the ankle(L),edema
+E_152,V_34,Where is the swelling located?,ankle(R),peripheral edema
+E_152,V_34,Where is the swelling located?,ankle(R),edema
+E_152,V_35,Where is the swelling located?,ankle(L),peripheral edema
+E_152,V_35,Where is the swelling located?,ankle(L),edema
+E_152,V_43,Where is the swelling located?,lateral side of the foot(R),peripheral edema
+E_152,V_43,Where is the swelling located?,lateral side of the foot(R),edema
+E_152,V_44,Where is the swelling located?,lateral side of the foot(L),peripheral edema
+E_152,V_44,Where is the swelling located?,lateral side of the foot(L),edema
+E_152,V_51,Where is the swelling located?,thigh(R),peripheral edema
+E_152,V_51,Where is the swelling located?,thigh(R),edema
+E_152,V_52,Where is the swelling located?,thigh(L),peripheral edema
+E_152,V_52,Where is the swelling located?,thigh(L),edema
+E_152,V_72,Where is the swelling located?,dorsal aspect of the foot(R),peripheral edema
+E_152,V_72,Where is the swelling located?,dorsal aspect of the foot(R),edema
+E_152,V_73,Where is the swelling located?,dorsal aspect of the foot(L),peripheral edema
+E_152,V_73,Where is the swelling located?,dorsal aspect of the foot(L),edema
+E_152,V_92,Where is the swelling located?,knee(R),peripheral edema
+E_152,V_92,Where is the swelling located?,knee(R),edema
+E_152,V_93,Where is the swelling located?,knee(L),peripheral edema
+E_152,V_93,Where is the swelling located?,knee(L),edema
+E_152,V_119,Where is the swelling located?,calf(R),peripheral edema
+E_152,V_119,Where is the swelling located?,calf(R),edema
+E_152,V_120,Where is the swelling located?,calf(L),peripheral edema
+E_152,V_120,Where is the swelling located?,calf(L),edema
+E_152,V_149,Where is the swelling located?,sole(R),peripheral edema
+E_152,V_149,Where is the swelling located?,sole(R),edema
+E_152,V_150,Where is the swelling located?,sole(L),peripheral edema
+E_152,V_150,Where is the swelling located?,sole(L),edema
+E_152,V_172,Where is the swelling located?,tibia(R),peripheral edema
+E_152,V_172,Where is the swelling located?,tibia(R),edema
+E_152,V_173,Where is the swelling located?,tibia(L),peripheral edema
+E_152,V_173,Where is the swelling located?,tibia(L),edema
+E_152,V_125,Where is the swelling located?,eye(R),swelling around the eyes
+E_152,V_125,Where is the swelling located?,eye(R),periorbital puffiness
+E_152,V_126,Where is the swelling located?,eye(L),swelling around the eyes
+E_152,V_126,Where is the swelling located?,eye(L),periorbital puffiness
+E_152,V_20,Where is the swelling located?,tonsil(R),throat swelling
+E_152,V_20,Where is the swelling located?,tonsil(R),angioedema
+E_152,V_21,Where is the swelling located?,tonsil(L),throat swelling
+E_152,V_21,Where is the swelling located?,tonsil(L),angioedema
+E_152,V_61,Where is the swelling located?,above the tongue,throat swelling
+E_152,V_61,Where is the swelling located?,above the tongue,angioedema
+E_152,V_115,Where is the swelling located?,uvula,throat swelling
+E_152,V_115,Where is the swelling located?,uvula,angioedema
+E_152,V_137,Where is the swelling located?,palace,throat swelling
+E_152,V_137,Where is the swelling located?,palace,angioedema
+E_152,V_148,Where is the swelling located?,pharynx,throat swelling
+E_152,V_148,Where is the swelling located?,pharynx,angioedema
+E_152,V_162,Where is the swelling located?,under the tongue,throat swelling
+E_152,V_162,Where is the swelling located?,under the tongue,angioedema
+E_152,V_108,Where is the swelling located?,cheek(R),angioedema
+E_152,V_109,Where is the swelling located?,cheek(L),angioedema
+E_152,V_110,Where is the swelling located?,internal cheek(R),angioedema
+E_152,V_111,Where is the swelling located?,internal cheek(L),angioedema
+E_152,V_116,Where is the swelling located?,bottom lip(R),angioedema
+E_152,V_117,Where is the swelling located?,upper lip(R),angioedema

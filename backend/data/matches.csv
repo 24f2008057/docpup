@@ -1,0 +1,50 @@
+﻿illness,icd10,severity,wikidata_id,page_title,matched_by,symptoms_found
+Spontaneous pneumothorax,J93,2,Q203601,Pneumothorax,override,13
+Cluster headache,g44.009,3,Q166907,Cluster headache,name and ICD-10,14
+Boerhaave,K22.3,2,Q535425,Esophageal rupture,"ICD-10, check name",6
+Spontaneous rib fracture,S22.9,3,Q1974017,Rib fracture,override,1
+GERD,K21,3,Q223591,Gastroesophageal reflux disease,name and ICD-10,13
+HIV (initial infection),B20,3,Q12199,HIV/AIDS,override,17
+Anemia,D64.9,4,Q5445,Anemia,name and ICD-10,14
+Viral pharyngitis,J02.9,4,Q2085267,Pharyngitis,override,6
+Inguinal hernia,K40,3,Q1144039,Inguinal hernia,name and ICD-10,4
+Myasthenia gravis,G70.0,3,Q8285,Myasthenia gravis,name and ICD-10,11
+Whooping cough,A37,4,Q134859,Whooping cough,name and ICD-10,8
+Anaphylaxis,T78.0,1,Q168800,Anaphylaxis,name and ICD-10,29
+Epiglottitis,J05.1,2,Q1347065,Epiglottitis,name and ICD-10,9
+Guillain-Barré syndrome,G61.0,2,Q205214,Guillain–Barré syndrome,name and ICD-10,20
+Acute laryngitis,J04.0,4,Q1194557,Laryngitis,override,8
+Croup,J05.0,2,Q836356,Croup,name and ICD-10,10
+PSVT,I47.1,2,Q1598909,Supraventricular tachycardia,name and ICD-10,9
+Atrial fibrillation,I48.91,3,Q815819,Atrial fibrillation,name and ICD-10,26
+Bronchiectasis,J47,3,Q32778,Bronchiectasis,name and ICD-10,15
+Allergic sinusitis,J30,4,Q272436,Allergic rhinitis,override,10
+Chagas,B57,3,Q649558,Chagas disease,"ICD-10, check name",33
+Scombroid food poisoning,T61.1,2,Q1747389,Scombroid food poisoning,name and ICD-10,16
+Myocarditis,I51.4,2,Q186235,Myocarditis,name and ICD-10,10
+Larygospasm,J38.5,1,Q1324592,Laryngospasm,override,1
+Acute dystonic reactions,G24.02,2,Q906492,Dystonia,override,0
+Localized edema,R60.0,4,Q152234,Edema,override,19
+SLE,M32,4,Q1485,Lupus,name and ICD-10,55
+Tuberculosis,a15,3,Q12204,Tuberculosis,name and ICD-10,17
+Unstable angina,I20.0,2,Q2032041,Unstable angina,name and ICD-10,6
+Stable angina,I20.9,2,Q180762,Angina,override,4
+Ebola,a98.4,1,Q51993,Ebola,name and ICD-10,28
+Acute otitis media,H66.90,4,Q223254,Otitis media,override,7
+Panic attack,f41,5,Q696490,Panic attack,name and ICD-10,11
+Bronchospasm / acute asthma exacerbation,J45,3,Q35869,Asthma,override,13
+Bronchitis,j40,4,Q173022,Bronchitis,name and ICD-10,12
+Acute COPD exacerbation / infection,j44.1,3,Q4677923,Acute exacerbation of chronic obstructive pulmonary disease,override,3
+Pulmonary embolism,i26,2,Q220570,Pulmonary embolism,name and ICD-10,14
+URTI,j06.9,5,Q2622199,Upper respiratory tract infection,override,8
+Influenza,j11.1,3,Q2840,Influenza,name and ICD-10,19
+Pneumonia,"j17, j18",3,Q12192,Pneumonia,"name, check ICD-10",12
+Acute rhinosinusitis,j01,4,Q183344,Sinusitis,override,13
+Chronic rhinosinusitis,j32,5,Q183344,Sinusitis,override,13
+Bronchiolitis,j21,3,Q424227,Bronchiolitis,name and ICD-10,11
+Pulmonary neoplasm,c34,3,Q47912,Lung cancer,override,26
+Possible NSTEMI / STEMI,I21,1,Q12152,Myocardial infarction,override,25
+Sarcoidosis,d86,4,Q193894,Sarcoidosis,name and ICD-10,47
+Pancreatic neoplasm,c25,3,Q212961,Pancreatic cancer,override,14
+Acute pulmonary edema,J81.0,1,Q857667,Pulmonary edema,override,16
+Pericarditis,I30,4,Q501561,Pericarditis,name and ICD-10,13
