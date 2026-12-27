@@ -5,8 +5,9 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from ..audit import build_result
 from ..deps import get_db
-from ..models import Assessment, AssessmentAnswer, Illness, IllnessSymptom, Symptom
+from ..models import Assessment, AssessmentAnswer, AssessmentResult, IllnessSymptom, Symptom
 from ..schemas import (
     AnswerIn,
     AssessmentCreate,
@@ -16,8 +17,7 @@ from ..schemas import (
     QuestionOut,
     ResultOut,
 )
-from ..scoring import MAX_QUESTIONS, RED_FLAG_SEVERITY, next_symptom, posteriors
-from ..triage import can_assess, detail_floors, likely_illnesses, urgency
+from ..scoring import MAX_QUESTIONS, RED_FLAG_SEVERITY, next_symptom
 
 router = APIRouter(prefix="/api/assessments", tags=["assessments"])
 
@@ -59,6 +59,8 @@ def _snapshot(db: Session, assessment_id: int) -> Snapshot:
 def _state(db: Session, assessment: Assessment, snap: Snapshot) -> AssessmentState:
     progress = ProgressOut(answered=snap.asked, max=MAX_QUESTIONS)
     if snap.next_id is None:
+        # Saved together, so a finished assessment always has its audit record
+        db.add(build_result(db, assessment.id))
         assessment.status = "done"
         db.commit()
         return AssessmentState(
@@ -142,17 +144,13 @@ def get_result(assessment_id: int, db: Session = Depends(get_db)):
     if assessment.status != "done":
         raise HTTPException(status_code=409, detail="Assessment is not finished")
 
-    rows, links, answers_rows = _load(db, assessment_id)
-    severities = {r.id: r.severity for r in rows}
-    answers = {a.symptom_id: a.answer for a in answers_rows}
-
-    ids = likely_illnesses(links, posteriors(links, answers), answers)
-    illnesses = {i.id: i for i in db.scalars(select(Illness).where(Illness.id.in_(ids)))}
-    assessed = can_assess(links, ids, answers)
-    floors = [illnesses[i].min_urgency for i in ids]
-    floors += detail_floors((a.duration, a.intensity) for a in answers_rows)
+    record = db.get(AssessmentResult, assessment_id)
+    if record is None:
+        record = build_result(db, assessment_id)
+        db.add(record)
+        db.commit()
     return ResultOut(
-        urgency=urgency(severities, answers, assessed, floors),
-        reviewed=assessed and all(illnesses[i].is_reviewed for i in ids),
-        likely=[LikelyOut(name=illnesses[i].name) for i in ids if assessed],
+        urgency=record.urgency,
+        reviewed=record.reviewed,
+        likely=[LikelyOut(name=i["name"]) for i in record.basis["illnesses"] if i["shown"]],
     )

@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
 from sqlalchemy import (
+    JSON,
     CheckConstraint,
     DateTime,
     Float,
@@ -106,3 +107,16 @@ class AssessmentAnswer(Base):
     intensity: Mapped[str | None] = mapped_column(String(10))
 
     assessment: Mapped[Assessment] = relationship(back_populates="answers")
+
+
+class AssessmentResult(Base):
+    __tablename__ = "assessment_results"
+
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
+    urgency: Mapped[str] = mapped_column(String(10))
+    reviewed: Mapped[bool] = mapped_column()
+    rules_version: Mapped[str] = mapped_column(String(12))
+    basis: Mapped[dict] = mapped_column(JSON)

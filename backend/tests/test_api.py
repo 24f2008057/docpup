@@ -1,3 +1,7 @@
+from app.database import SessionLocal
+from app.models import AssessmentResult, Symptom
+
+
 def finish(client, state, reply="no"):
     asked = []
     while state["status"] == "asking":
@@ -71,3 +75,14 @@ def test_unexplained_symptoms_give_no_list(client, ids):
     result, _ = assess(client, picked)
     assert result["likely"] == []
     assert result["urgency"] in ("same_day", "emergency")
+
+def test_result_is_recorded_and_does_not_change(client, ids):
+    state = client.post("/api/assessments", json={"symptom_ids": [ids["runny nose"]]}).json()
+    assessment_id, _ = finish(client, state)
+    with SessionLocal() as db:
+        record = db.get(AssessmentResult, assessment_id)
+        assert record.rules_version and record.basis["answers"]
+        db.get(Symptom, ids["runny nose"]).severity = 4
+        db.commit()
+    result = client.get(f"/api/assessments/{assessment_id}/result").json()
+    assert result["urgency"] == "self_care"
