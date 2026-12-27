@@ -92,11 +92,17 @@ class AssessmentAnswer(Base):
     __tablename__ = "assessment_answers"
     __table_args__ = (
         CheckConstraint("answer IN ('yes', 'no', 'unsure')", name="ck_answer_value"),
+        CheckConstraint(
+            "duration IN ('today', '1_3_days', '4_7_days', 'over_week')", name="ck_duration_value"
+        ),
+        CheckConstraint("intensity IN ('mild', 'moderate', 'severe')", name="ck_intensity_value"),
     )
 
     assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), primary_key=True)
     symptom_id: Mapped[int] = mapped_column(ForeignKey("symptoms.id"), primary_key=True)
     answer: Mapped[str] = mapped_column(String(6))
     from_patient: Mapped[bool] = mapped_column(default=False)
+    duration: Mapped[str | None] = mapped_column(String(10))
+    intensity: Mapped[str | None] = mapped_column(String(10))
 
     assessment: Mapped[Assessment] = relationship(back_populates="answers")
