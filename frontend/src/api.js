@@ -15,8 +15,8 @@ async function post(path, body) {
   return res.json();
 }
 
-export const startAssessment = (symptomIds) =>
-  post("/api/assessments", { symptom_ids: symptomIds });
+export const startAssessment = (symptomIds, details) =>
+  post("/api/assessments", { symptom_ids: symptomIds, details });
 
 export const answerQuestion = (assessmentId, symptomId, answer) =>
   post(`/api/assessments/${assessmentId}/answers`, { symptom_id: symptomId, answer });
