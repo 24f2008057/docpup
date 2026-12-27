@@ -64,3 +64,10 @@ def test_bad_requests(client, ids):
     wrong = {"symptom_id": cough, "answer": "no"}
     assert client.post(f"{url}/answers", json=wrong).status_code == 409
     assert client.get("/api/assessments/9999/result").status_code == 404
+
+
+def test_unexplained_symptoms_give_no_list(client, ids):
+    picked = [ids["runny nose"], ids["skin rash"], ids["sensitivity to light"], ids["abdominal pain"], ids["pain behind the eyes"]]
+    result, _ = assess(client, picked)
+    assert result["likely"] == []
+    assert result["urgency"] in ("same_day", "emergency")
