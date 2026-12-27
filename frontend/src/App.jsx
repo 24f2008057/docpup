@@ -32,6 +32,7 @@ export default function App() {
     return (
       <QuestionsPage
         symptoms={symptoms}
+        details={details}
         onBack={() => setStep("symptoms")}
         onFinish={(id) => {
           setAssessmentId(id);
