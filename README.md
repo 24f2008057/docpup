@@ -67,6 +67,10 @@ Open http://localhost:5173. API documentation is at http://localhost:8000/docs.
 
 From `backend`, run `pytest`. Tests use a temporary SQLite database, not yours.
 
+## Audit log
+
+The `assessment_results` table keeps the advice given by each finished assessment, the answers and illness values behind it, and a version of the rules.
+
 ## Medical review
 
 A doctor fills the yellow cells in `backend/data/review.xlsx`. Then, from `backend`:
@@ -91,4 +95,4 @@ Running `load_seed` again resets the severity of the sample symptoms, so run `im
 - Urgency rules and follow-up thresholds are placeholders.
 - Dangerous illnesses can be missed or given too low an urgency.
 - Symptom location is not asked, and rare diseases are not covered.
-- There are no user accounts, audit log or deployment setup.
+- There are no user accounts or deployment setup. Anyone who can reach the API can read any result by its number.
