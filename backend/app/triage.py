@@ -3,6 +3,7 @@ from .scoring import RED_FLAG_SEVERITY
 LEVELS = ("self_care", "few_days", "same_day", "emergency")
 MAX_LIKELY = 3
 MIN_SHARE = 0.1
+MIN_COVERED = 0.5
 # Placeholder rules until a doctor approves them
 SEVERE_FLOOR = LEVELS.index("same_day") + 1
 LONG_FLOOR = LEVELS.index("few_days") + 1
@@ -27,6 +28,12 @@ def urgency(severities, answers, has_likely, floors=()):
         level = max(level, LEVELS.index("same_day") + 1)
     level = max([level, *(f for f in floors if f)])
     return LEVELS[level - 1]
+
+
+def can_assess(links, likely, answers):
+    present = {s for s, a in answers.items() if a == "yes"}
+    covered = {s for i in likely for s in present & links[i].keys()}
+    return bool(likely) and len(covered) >= MIN_COVERED * len(present)
 
 
 def likely_illnesses(links, post, answers):
