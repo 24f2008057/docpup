@@ -17,7 +17,7 @@ from ..schemas import (
     ResultOut,
 )
 from ..scoring import MAX_QUESTIONS, RED_FLAG_SEVERITY, next_symptom, posteriors
-from ..triage import likely_illnesses, urgency
+from ..triage import detail_floors, likely_illnesses, urgency
 
 router = APIRouter(prefix="/api/assessments", tags=["assessments"])
 
@@ -87,9 +87,20 @@ def create_assessment(body: AssessmentCreate, db: Session = Depends(get_db)):
     if known != ids:
         raise HTTPException(status_code=422, detail="Unknown symptom id")
 
+    details = {d.symptom_id: d for d in body.details}
+    if len(details) != len(body.details) or not details.keys() <= ids:
+        raise HTTPException(status_code=422, detail="Details must match the selected symptoms")
+
     assessment = Assessment()
     assessment.answers = [
-        AssessmentAnswer(symptom_id=i, answer="yes", from_patient=True) for i in ids
+        AssessmentAnswer(
+            symptom_id=i,
+            answer="yes",
+            from_patient=True,
+            duration=details[i].duration if i in details else None,
+            intensity=details[i].intensity if i in details else None,
+        )
+        for i in ids
     ]
     db.add(assessment)
     db.commit()
@@ -137,10 +148,10 @@ def get_result(assessment_id: int, db: Session = Depends(get_db)):
 
     ids = likely_illnesses(links, posteriors(links, answers), answers)
     illnesses = {i.id: i for i in db.scalars(select(Illness).where(Illness.id.in_(ids)))}
+    floors = [illnesses[i].min_urgency for i in ids]
+    floors += detail_floors((a.duration, a.intensity) for a in answers_rows)
     return ResultOut(
-        urgency=urgency(
-            severities, answers, bool(ids), [illnesses[i].min_urgency for i in ids]
-        ),
+        urgency=urgency(severities, answers, bool(ids), floors),
         reviewed=bool(ids) and all(illnesses[i].is_reviewed for i in ids),
         likely=[LikelyOut(name=illnesses[i].name) for i in ids],
     )
