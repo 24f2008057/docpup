@@ -3,6 +3,19 @@ from .scoring import RED_FLAG_SEVERITY
 LEVELS = ("self_care", "few_days", "same_day", "emergency")
 MAX_LIKELY = 3
 MIN_SHARE = 0.1
+# Placeholder rules until a doctor approves them
+SEVERE_FLOOR = LEVELS.index("same_day") + 1
+LONG_FLOOR = LEVELS.index("few_days") + 1
+
+
+def detail_floors(details):
+    floors = []
+    for duration, intensity in details:
+        if intensity == "severe":
+            floors.append(SEVERE_FLOOR)
+        if duration == "over_week":
+            floors.append(LONG_FLOOR)
+    return floors
 
 
 def urgency(severities, answers, has_likely, floors=()):
