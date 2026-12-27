@@ -11,8 +11,15 @@ class SymptomOut(BaseModel):
     severity: int
 
 
+class SymptomDetail(BaseModel):
+    symptom_id: int
+    duration: Literal["today", "1_3_days", "4_7_days", "over_week"] | None = None
+    intensity: Literal["mild", "moderate", "severe"] | None = None
+
+
 class AssessmentCreate(BaseModel):
     symptom_ids: list[int] = Field(min_length=1, max_length=50)
+    details: list[SymptomDetail] = Field(default_factory=list, max_length=50)
 
 
 class AnswerIn(BaseModel):
