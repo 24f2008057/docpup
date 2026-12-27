@@ -1,6 +1,6 @@
 import pytest
 
-from app.triage import detail_floors, likely_illnesses, urgency
+from app.triage import can_assess, detail_floors, likely_illnesses, urgency
 
 SEVERITIES = {1: 1, 2: 2, 3: 4}
 
@@ -46,3 +46,10 @@ def test_likely_illnesses_need_a_share_and_a_reported_symptom():
     links = {1: {1: 0.9}, 2: {2: 0.9}, 3: {1: 0.5}}
     post = {1: 0.5, 2: 0.45, 3: 0.05}
     assert likely_illnesses(links, post, {1: "yes"}) == [1]
+
+
+def test_cannot_assess_when_most_symptoms_are_unexplained():
+    links = {1: {1: 0.9}}
+    assert can_assess(links, [1], {1: "yes", 2: "yes"})
+    assert not can_assess(links, [1], {1: "yes", 2: "yes", 3: "yes"})
+    assert not can_assess(links, [], {1: "yes"})
