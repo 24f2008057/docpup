@@ -8,7 +8,7 @@ const ANSWERS = [
   { value: "unsure", label: "Not sure" },
 ];
 
-export default function QuestionsPage({ symptoms, onBack, onFinish }) {
+export default function QuestionsPage({ symptoms, details, onBack, onFinish }) {
   const [state, setState] = useState(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
@@ -31,13 +31,18 @@ export default function QuestionsPage({ symptoms, onBack, onFinish }) {
     }
   };
 
-  const start = () => run(() => startAssessment(symptoms.map((s) => s.id)));
+  const start = () =>
+    run(() =>
+      startAssessment(
+        symptoms.map((s) => s.id),
+        symptoms.filter((s) => details[s.id]).map((s) => ({ symptom_id: s.id, ...details[s.id] }))
+      )
+    );
 
   const answer = (value) =>
     run(() => answerQuestion(state.assessment_id, state.question.symptom_id, value));
 
   useEffect(() => {
-    // Strict Mode runs effects twice in development, which would create two assessments
     if (startedRef.current) return;
     startedRef.current = true;
     start();
